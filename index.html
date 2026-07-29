@@ -1,0 +1,707 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2685.6">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!doctype html&gt;</p>
+<p class="p1">&lt;html lang="ja"&gt;</p>
+<p class="p1"><span class="Apple-converted-space"> </span>&lt;head&gt;&lt;script&gt;window["__codeletBootstrap__"]=JSON.parse('{"A":"A","B":"20260729-05-7e25993","C":{"Alfa Slab One":"YACgEYS9sJU_0","Archivo":"YAHO2-t-jNE_0","Arial":"YAGyDp9gliI_0","Canva Sans":"YAFLd8sKbwc_2","Cormorant Garamond":"YAFdJhX-538_0","Courier New":"YAGzXiGs0_8_0","Georgia":"YAGzXkO0pEM_0","Impact":"YAFcfnjI7Vk_0","Inter":"YADSwGZbFSo_0","Iowan Old Style":"YAGNIFa8j9o_0","JetBrains Mono":"YAFdJksXcAk_0","Playfair Display":"YACgEYmuCJE_0","Space Grotesk":"YAHO2sjPCSM_0","Times":"YAGzXW3gftg_0","Times New Roman":"YAGzXW3gftg_0","Trebuchet MS":"YAFcfrglpVA_0","Verdana":"YAGzXTctYtQ_0","Work Sans":"YAGXhLOKv44_0","Yellowtail":"YACgEYG4kG4_0"}}');&lt;/script&gt;&lt;script src="/_sdk/a27874207e105461.telemetry_sdk.js" integrity="sha512-wgI5N9F7oA2h3vH+benMYIv4wGqTct4nKWakqgvfgRyBLmfYq8q/fi6gkfWKd2hMsyN+VQ/qOAOpxybwkcoxlA=="&gt;&lt;/script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;meta charset="UTF-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;title&gt;漏電ブレーカー診断シミュレーター&lt;/title&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;script src="https://cdn.tailwindcss.com/3.4.17"&gt;&lt;/script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"&gt;&lt;/script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;amp;family=Zen+Kaku+Gothic+New:wght@400;500;700;900&amp;amp;display=swap" rel="stylesheet"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;style&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>:root {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>--navy: #102a43;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>--ink: #17324d;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>--paper: #f6f1e7;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>--orange: #e65e2e;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>--gold: #f5b640;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>--teal: #1c8c88;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>--line: #d8d0c1;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>--muted: #67788a;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>* { box-sizing: border-box; }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>body {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>margin: 0;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-family: "Zen Kaku Gothic New", "DM Sans", sans-serif;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>color: var(--ink);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background: var(--paper);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>button {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font: inherit;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>button:focus-visible {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>outline: 3px solid #1c8c88;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>outline-offset: 3px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.app-shell {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>width: 100%;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>min-height: calc(100 * min(var(--vh, 1vh), 1vh));</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background:</p>
+<p class="p1"><span class="Apple-converted-space">        </span>linear-gradient(90deg, rgba(16, 42, 67, 0.035) 1px, transparent 1px),</p>
+<p class="p1"><span class="Apple-converted-space">        </span>linear-gradient(rgba(16, 42, 67, 0.035) 1px, transparent 1px),</p>
+<p class="p1"><span class="Apple-converted-space">        </span>var(--paper);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background-size: 26px 26px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.top-line {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>height: 8px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background: linear-gradient(90deg, var(--orange) 0 35%, var(--gold) 35% 66%, var(--teal) 66%);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.board-panel {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background: #fffdf8;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border: 1px solid var(--line);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>box-shadow: 7px 7px 0 rgba(16, 42, 67, 0.1);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.step-item {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>position: relative;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>gap: 12px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>padding: 11px 10px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 12px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>transition: background 180ms ease, transform 180ms ease;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.step-item.active {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background: #e3f2ef;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>transform: translateX(3px);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.step-item.done .step-number {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background: var(--teal);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>color: white;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.step-number {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>display: grid;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>place-items: center;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>flex: 0 0 auto;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>width: 28px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>height: 28px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 50%;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background: #e6dfd3;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>color: var(--ink);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-size: 12px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-weight: 800;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.breaker-box {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background: #edf1f3;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border: 2px solid #9aa8b2;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 16px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>box-shadow: inset 0 0 0 4px #f9faf9;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.breaker-switch {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>position: relative;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>width: 70px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>height: 108px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border: 0;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 10px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background: #485967;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>box-shadow: inset 0 0 0 3px #283946, 0 5px 0 #a4afb6;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>transition: transform 170ms ease, background 170ms ease;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.breaker-switch:disabled {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>cursor: not-allowed;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>opacity: 0.56;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.breaker-switch:not(:disabled):hover {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>transform: translateY(-2px);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.switch-lever {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>position: absolute;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>left: 9px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>width: 52px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>height: 42px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 7px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background: #cbd3d5;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border: 2px solid #72818a;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>transition: top 180ms ease, background 180ms ease;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.breaker-switch.is-on .switch-lever {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>top: 8px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background: #62bd8e;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.breaker-switch.is-off .switch-lever {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>top: 57px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background: #d76b5e;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.breaker-switch.is-trip .switch-lever {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>top: 33px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background: #f1bc4d;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.breaker-readout {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>min-height: 24px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-size: 11px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-weight: 800;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>letter-spacing: 0.08em;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.appliance-card {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border: 2px solid #d8d0c1;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 14px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background: #fffdf8;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>transition: border-color 180ms ease, transform 180ms ease, background 180ms ease;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.appliance-card.connected {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border-color: #72aaa6;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background: #ecf8f4;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.appliance-card.unplugged {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>opacity: 0.64;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background: #f1ede5;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.appliance-card.fault-found {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border-color: var(--orange);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background: #fff0e8;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>box-shadow: 0 0 0 4px rgba(230, 94, 46, 0.12);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.action-button {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border: 2px solid var(--navy);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 10px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background: var(--navy);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>color: #fff;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>padding: 10px 14px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-weight: 700;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>transition: transform 170ms ease, opacity 170ms ease, background 170ms ease;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.action-button:not(:disabled):hover {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>transform: translateY(-2px);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background: #1d4667;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.action-button:disabled {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>cursor: not-allowed;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>opacity: 0.4;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.secondary-button {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border: 2px solid var(--ink);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 10px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background: transparent;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>color: var(--ink);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>padding: 9px 13px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-weight: 700;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>transition: background 170ms ease, transform 170ms ease;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.secondary-button:hover {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background: #e6dfd3;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>transform: translateY(-1px);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.status-strip {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border-left: 5px solid var(--gold);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background: #fff4d9;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.status-strip.success {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border-left-color: var(--teal);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background: #e3f2ef;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.status-strip.danger {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border-left-color: var(--orange);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background: #ffebe2;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.hidden { display: none !important; }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>@media (max-width: 1023px) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>.step-list {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>display: grid;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>grid-template-columns: repeat(4, minmax(145px, 1fr));</p>
+<p class="p1"><span class="Apple-converted-space">        </span>overflow-x: auto;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>.step-item {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>min-width: 145px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>@media (max-width: 640px) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>.step-list {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>grid-template-columns: repeat(8, minmax(135px, 1fr));</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>.breaker-switch {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>width: 58px;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>height: 98px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>.switch-lever {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>left: 8px;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>width: 42px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/style&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;script src="/_sdk/935a53bc2e11fb8d.data_sdk.js" type="text/javascript" integrity="sha512-qr2oyPnEys1WebcOABaRh6hG77r5PWpqeWW6JTKbRJqly/INsfBi31CVNlTmHqjgeLpkVmmHZJUdxSx/32tOFQ=="&gt;&lt;/script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;script src="/_sdk/6030e540d4419216.resizing_sdk.js" type="text/javascript" integrity="sha512-b5KWzyoXsbWP4smq4sftIi6Kts4YVBpBsz0BwCViwbBJkK64a3/Z6ZMdWA+qnplNcXw4mhZeqvQi3mOosiRJdA=="&gt;&lt;/script&gt;</p>
+<p class="p1"><span class="Apple-converted-space"> </span>&lt;/head&gt;</p>
+<p class="p1"><span class="Apple-converted-space"> </span>&lt;body data-template-id="__page-root"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="app-shell"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">   </span>&lt;div class="top-line"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">   </span>&lt;header class="w-full border-b border-[#d8d0c1] bg-[#fffdf8]/95"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="mx-auto flex w-full max-w-7xl flex-col gap-4 px-5 py-5 lg:flex-row lg:items-center lg:justify-between lg:px-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">     </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="mb-2 flex items-center gap-2 text-xs font-bold tracking-[0.18em] text-[#1c8c88]"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">       </span>&lt;i data-lucide="zap" class="h-4 w-4"&gt;&lt;/i&gt; ELECTRICAL SAFETY LAB</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;h1 data-template-id="app-title" class="canva-text text-2xl font-black tracking-tight text-[#102a43] sm:text-3xl"&gt;&lt;/h1&gt;</p>
+<p class="p1"><span class="Apple-converted-space">     </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">     </span>&lt;aside data-template-id="safety-banner" class="canva-banner flex max-w-xl items-start gap-3 rounded-xl border border-[#edc36b] bg-[#fff4d9] px-4 py-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;i data-lucide="triangle-alert" class="mt-0.5 h-5 w-5 shrink-0 text-[#a66500]"&gt;&lt;/i&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;p data-template-id="safety-banner-text" class="canva-text text-sm font-medium leading-relaxed text-[#5b451d]"&gt;&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">     </span>&lt;/aside&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">   </span>&lt;/header&gt;</p>
+<p class="p1"><span class="Apple-converted-space">   </span>&lt;main class="mx-auto w-full max-w-7xl px-5 py-7 lg:px-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="mb-6 grid gap-4 lg:grid-cols-[1fr_auto] lg:items-end"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">     </span>&lt;section&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;p class="mb-1 text-xs font-bold tracking-[0.16em] text-[#e65e2e]"&gt;INTERACTIVE TRAINING&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;h2 data-template-id="step-heading" class="canva-text text-2xl font-black text-[#102a43]"&gt;&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;p data-template-id="step-description" class="canva-text mt-2 max-w-3xl leading-relaxed text-[#526578]"&gt;&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">     </span>&lt;/section&gt;&lt;button id="resetButton" type="button" data-template-id="reset-button" class="canva-button secondary-button inline-flex items-center justify-center gap-2"&gt; &lt;i data-lucide="rotate-ccw" class="h-4 w-4"&gt;&lt;/i&gt; &lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="grid gap-6 lg:grid-cols-[250px_minmax(0,1fr)]"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">     </span>&lt;aside class="board-panel h-fit rounded-2xl p-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;h2 data-template-id="steps-panel-title" class="canva-text mb-3 text-sm font-black tracking-[0.13em] text-[#102a43]"&gt;&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;nav aria-label="診断の手順"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">       </span>&lt;ol class="step-list space-y-1"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;li id="step1" class="step-item active"&gt;&lt;span class="step-number"&gt;1&lt;/span&gt;&lt;span data-template-id="step-1-text" class="canva-text text-sm font-bold leading-snug"&gt;&lt;/span&gt;&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;li id="step2" class="step-item"&gt;&lt;span class="step-number"&gt;2&lt;/span&gt;&lt;span data-template-id="step-2-text" class="canva-text text-sm font-bold leading-snug"&gt;&lt;/span&gt;&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;li id="step3" class="step-item"&gt;&lt;span class="step-number"&gt;3&lt;/span&gt;&lt;span data-template-id="step-3-text" class="canva-text text-sm font-bold leading-snug"&gt;&lt;/span&gt;&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;li id="step4" class="step-item"&gt;&lt;span class="step-number"&gt;4&lt;/span&gt;&lt;span data-template-id="step-4-text" class="canva-text text-sm font-bold leading-snug"&gt;&lt;/span&gt;&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;li id="step5" class="step-item"&gt;&lt;span class="step-number"&gt;5&lt;/span&gt;&lt;span data-template-id="step-5-text" class="canva-text text-sm font-bold leading-snug"&gt;&lt;/span&gt;&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;li id="step6" class="step-item"&gt;&lt;span class="step-number"&gt;6&lt;/span&gt;&lt;span data-template-id="step-6-text" class="canva-text text-sm font-bold leading-snug"&gt;&lt;/span&gt;&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;li id="step7" class="step-item"&gt;&lt;span class="step-number"&gt;7&lt;/span&gt;&lt;span data-template-id="step-7-text" class="canva-text text-sm font-bold leading-snug"&gt;&lt;/span&gt;&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;li id="step8" class="step-item"&gt;&lt;span class="step-number"&gt;8&lt;/span&gt;&lt;span data-template-id="step-8-text" class="canva-text text-sm font-bold leading-snug"&gt;&lt;/span&gt;&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">       </span>&lt;/ol&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/nav&gt;</p>
+<p class="p1"><span class="Apple-converted-space">     </span>&lt;/aside&gt;</p>
+<p class="p1"><span class="Apple-converted-space">     </span>&lt;div class="grid gap-6 xl:grid-cols-[minmax(0,1fr)_310px]"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;section class="board-panel rounded-2xl p-5 sm:p-7" aria-labelledby="panel-title"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">       </span>&lt;div class="mb-5 flex items-center justify-between gap-4 border-b border-[#d8d0c1] pb-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">         </span>&lt;p class="text-xs font-bold tracking-[0.15em] text-[#67788a]"&gt;HOME DISTRIBUTION BOARD&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">         </span>&lt;h2 id="panel-title" data-template-id="board-title" class="canva-text mt-1 text-xl font-black text-[#102a43]"&gt;&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div id="boardStatus" class="rounded-full bg-[#e6dfd3] px-3 py-1 text-xs font-black text-[#526578]" aria-live="polite"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">         </span>初期状態</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">       </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">       </span>&lt;section class="breaker-box mb-6 p-4 sm:p-5" aria-label="漏電遮断器"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">         </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;p data-template-id="main-breaker-label" class="canva-text font-black text-[#102a43]"&gt;&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;p data-template-id="main-breaker-help" class="canva-text mt-1 text-sm text-[#526578]"&gt;&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">         </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">         </span>&lt;div class="flex items-center gap-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;button id="mainBreaker" type="button" class="breaker-switch is-trip" aria-label="漏電遮断器を操作" aria-pressed="false"&gt; &lt;span class="switch-lever"&gt;&lt;/span&gt; &lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">           </span>&lt;span data-template-id="main-breaker-state-on" class="canva-tag block text-sm font-black text-[#1c8c88]"&gt;&lt;/span&gt; &lt;span data-template-id="main-breaker-state-off" class="canva-tag block text-sm font-black text-[#e65e2e]"&gt;&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">           </span>&lt;div id="mainReadout" class="breaker-readout text-[#a66500]"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>TRIP</p>
+<p class="p1"><span class="Apple-converted-space">           </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">         </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">       </span>&lt;/section&gt;</p>
+<p class="p1"><span class="Apple-converted-space">       </span>&lt;section aria-labelledby="children-title"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="mb-4 flex items-center justify-between"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">         </span>&lt;h3 id="children-title" data-template-id="child-breakers-title" class="canva-text font-black text-[#102a43]"&gt;&lt;/h3&gt;&lt;span data-template-id="child-breakers-help" class="canva-text text-xs font-bold text-[#67788a]"&gt;&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="grid grid-cols-1 gap-3 sm:grid-cols-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">         </span>&lt;article id="lightingCard" class="rounded-xl border border-[#d8d0c1] bg-[#fffdf8] p-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="mb-3 flex items-center justify-between"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">           </span>&lt;i data-lucide="lamp-ceiling" class="h-5 w-5 text-[#f0a422]"&gt;&lt;/i&gt; &lt;span id="lightingState" class="rounded-full bg-[#e3f2ef] px-2 py-1 text-[10px] font-black text-[#1c8c88]"&gt;ON&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;h4 data-template-id="circuit-lighting-name" class="canva-text font-black text-[#102a43]"&gt;&lt;/h4&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;p data-template-id="circuit-lighting-detail" class="canva-text mt-1 text-xs text-[#67788a]"&gt;&lt;/p&gt;&lt;button id="lightingBreaker" type="button" class="breaker-switch is-on mx-auto my-4 block" aria-label="照明回路ブレーカーを操作"&gt; &lt;span class="switch-lever"&gt;&lt;/span&gt; &lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;p id="lightingReadout" class="breaker-readout text-center text-[#1c8c88]"&gt;ON&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">         </span>&lt;/article&gt;</p>
+<p class="p1"><span class="Apple-converted-space">         </span>&lt;article id="kitchenCard" class="rounded-xl border border-[#d8d0c1] bg-[#fffdf8] p-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="mb-3 flex items-center justify-between"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">           </span>&lt;i data-lucide="utensils" class="h-5 w-5 text-[#e65e2e]"&gt;&lt;/i&gt; &lt;span id="kitchenState" class="rounded-full bg-[#e3f2ef] px-2 py-1 text-[10px] font-black text-[#1c8c88]"&gt;ON&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;h4 data-template-id="circuit-kitchen-name" class="canva-text font-black text-[#102a43]"&gt;&lt;/h4&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;p data-template-id="circuit-kitchen-detail" class="canva-text mt-1 text-xs text-[#67788a]"&gt;&lt;/p&gt;&lt;button id="kitchenBreaker" type="button" class="breaker-switch is-on mx-auto my-4 block" aria-label="キッチン回路ブレーカーを操作"&gt; &lt;span class="switch-lever"&gt;&lt;/span&gt; &lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;p id="kitchenReadout" class="breaker-readout text-center text-[#1c8c88]"&gt;ON&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">         </span>&lt;/article&gt;</p>
+<p class="p1"><span class="Apple-converted-space">         </span>&lt;article id="livingCard" class="rounded-xl border border-[#d8d0c1] bg-[#fffdf8] p-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="mb-3 flex items-center justify-between"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">           </span>&lt;i data-lucide="tv" class="h-5 w-5 text-[#1c8c88]"&gt;&lt;/i&gt; &lt;span id="livingState" class="rounded-full bg-[#e3f2ef] px-2 py-1 text-[10px] font-black text-[#1c8c88]"&gt;ON&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;h4 data-template-id="circuit-living-name" class="canva-text font-black text-[#102a43]"&gt;&lt;/h4&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;p data-template-id="circuit-living-detail" class="canva-text mt-1 text-xs text-[#67788a]"&gt;&lt;/p&gt;&lt;button id="livingBreaker" type="button" class="breaker-switch is-on mx-auto my-4 block" aria-label="リビング回路ブレーカーを操作"&gt; &lt;span class="switch-lever"&gt;&lt;/span&gt; &lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;p id="livingReadout" class="breaker-readout text-center text-[#1c8c88]"&gt;ON&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">         </span>&lt;/article&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">       </span>&lt;/section&gt;</p>
+<p class="p1"><span class="Apple-converted-space">       </span>&lt;section id="appliancePanel" class="mt-6 hidden" aria-labelledby="appliance-heading"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="mb-4 flex items-end justify-between gap-3 border-t border-[#d8d0c1] pt-5"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">         </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;p class="text-xs font-bold tracking-[0.14em] text-[#e65e2e]"&gt;KITCHEN CIRCUIT&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;h3 id="appliance-heading" data-template-id="appliance-panel-title" class="canva-text mt-1 font-black text-[#102a43]"&gt;&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">         </span>&lt;/div&gt;&lt;span id="applianceCounter" class="text-xs font-black text-[#67788a]"&gt;3台接続中&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="grid gap-3 sm:grid-cols-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">         </span>&lt;article id="toasterCard" class="appliance-card connected p-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;i data-lucide="sandwich" class="mb-3 h-6 w-6 text-[#b66c29]"&gt;&lt;/i&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;h4 data-template-id="appliance-toaster-name" class="canva-text font-black text-[#102a43]"&gt;&lt;/h4&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;p data-template-id="appliance-toaster-detail" class="canva-text mt-1 text-xs text-[#67788a]"&gt;&lt;/p&gt;&lt;button id="toasterButton" type="button" data-template-id="appliance-unplug-button" class="canva-button mt-4 w-full rounded-lg border-2 border-[#102a43] bg-[#fffdf8] px-3 py-2 text-xs font-black text-[#102a43]"&gt;&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">         </span>&lt;/article&gt;</p>
+<p class="p1"><span class="Apple-converted-space">         </span>&lt;article id="microwaveCard" class="appliance-card connected p-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;i data-lucide="microwave" class="mb-3 h-6 w-6 text-[#e65e2e]"&gt;&lt;/i&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;h4 data-template-id="appliance-microwave-name" class="canva-text font-black text-[#102a43]"&gt;&lt;/h4&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;p data-template-id="appliance-microwave-detail" class="canva-text mt-1 text-xs text-[#67788a]"&gt;&lt;/p&gt;&lt;button id="microwaveButton" type="button" data-template-id="appliance-unplug-button" class="canva-button mt-4 w-full rounded-lg border-2 border-[#102a43] bg-[#fffdf8] px-3 py-2 text-xs font-black text-[#102a43]"&gt;&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">         </span>&lt;/article&gt;</p>
+<p class="p1"><span class="Apple-converted-space">         </span>&lt;article id="kettleCard" class="appliance-card connected p-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;i data-lucide="coffee" class="mb-3 h-6 w-6 text-[#1c8c88]"&gt;&lt;/i&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;h4 data-template-id="appliance-kettle-name" class="canva-text font-black text-[#102a43]"&gt;&lt;/h4&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;p data-template-id="appliance-kettle-detail" class="canva-text mt-1 text-xs text-[#67788a]"&gt;&lt;/p&gt;&lt;button id="kettleButton" type="button" data-template-id="appliance-unplug-button" class="canva-button mt-4 w-full rounded-lg border-2 border-[#102a43] bg-[#fffdf8] px-3 py-2 text-xs font-black text-[#102a43]"&gt;&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">         </span>&lt;/article&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">       </span>&lt;/section&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/section&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;aside class="board-panel flex h-fit flex-col rounded-2xl p-5"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">       </span>&lt;div class="mb-4 flex items-center gap-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="grid h-9 w-9 place-items-center rounded-full bg-[#102a43] text-white"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">         </span>&lt;i data-lucide="clipboard-list" class="h-5 w-5"&gt;&lt;/i&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;h2 data-template-id="guide-title" class="canva-text font-black text-[#102a43]"&gt;&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">       </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">       </span>&lt;p id="guideInstruction" data-template-id="guide-instruction" class="canva-text leading-relaxed text-[#526578]"&gt;&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">       </span>&lt;div id="statusStrip" class="status-strip mt-5 rounded-r-xl p-4" aria-live="polite"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;p id="statusMessage" class="text-sm font-bold leading-relaxed text-[#5b451d]"&gt;まず、すべての子ブレーカーをOFFにしてください。&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">       </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">       </span>&lt;div class="mt-5 border-t border-[#d8d0c1] pt-5"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;p data-template-id="legend-title" class="canva-text mb-3 text-xs font-black tracking-[0.13em] text-[#67788a]"&gt;&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="space-y-2 text-xs font-bold text-[#526578]"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">         </span>&lt;div class="flex items-center gap-2"&gt;&lt;span class="h-3 w-3 rounded-full bg-[#62bd8e]"&gt;&lt;/span&gt;&lt;span data-template-id="legend-on" class="canva-text"&gt;&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">         </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">         </span>&lt;div class="flex items-center gap-2"&gt;&lt;span class="h-3 w-3 rounded-full bg-[#d76b5e]"&gt;&lt;/span&gt;&lt;span data-template-id="legend-off" class="canva-text"&gt;&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">         </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">         </span>&lt;div class="flex items-center gap-2"&gt;&lt;span class="h-3 w-3 rounded-full bg-[#f1bc4d]"&gt;&lt;/span&gt;&lt;span data-template-id="legend-trip" class="canva-text"&gt;&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">         </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">       </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/aside&gt;</p>
+<p class="p1"><span class="Apple-converted-space">     </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">   </span>&lt;/main&gt;</p>
+<p class="p1"><span class="Apple-converted-space">   </span>&lt;footer class="mt-5 w-full border-t border-[#d8d0c1] bg-[#102a43]"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="mx-auto flex w-full max-w-7xl flex-col gap-3 px-5 py-6 text-[#fffdf8] lg:flex-row lg:items-center lg:gap-5 lg:px-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">     </span>&lt;i data-lucide="shield-alert" class="h-7 w-7 shrink-0 text-[#f5b640]"&gt;&lt;/i&gt;</p>
+<p class="p1"><span class="Apple-converted-space">     </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;h2 data-template-id="footer-safety-title" class="canva-text font-black"&gt;&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;p data-template-id="footer-safety-text" class="canva-text mt-1 text-sm leading-relaxed text-[#d6e0e7]"&gt;&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">     </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">   </span>&lt;/footer&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;script src="/_sdk/1b56991da13617fe.editing_sdk.js" integrity="sha512-7QHNPLPvkV/StrSqMG/kmvYbG8mJP4lGjSAmVe52ZYilblz47/1vWJa6sAdgi1w/a7EbAadWwTEJWNjrpiUkfg=="&gt;&lt;/script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>document.addEventListener("DOMContentLoaded", () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>lucide.createIcons();</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>const mainBreaker = document.getElementById("mainBreaker");</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const resetButton = document.getElementById("resetButton");</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const appliancePanel = document.getElementById("appliancePanel");</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const statusStrip = document.getElementById("statusStrip");</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const statusMessage = document.getElementById("statusMessage");</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const guideInstruction = document.getElementById("guideInstruction");</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const boardStatus = document.getElementById("boardStatus");</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const applianceCounter = document.getElementById("applianceCounter");</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>const breakers = {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>lighting: {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>button: document.getElementById("lightingBreaker"),</p>
+<p class="p1"><span class="Apple-converted-space">          </span>state: document.getElementById("lightingState"),</p>
+<p class="p1"><span class="Apple-converted-space">          </span>readout: document.getElementById("lightingReadout"),</p>
+<p class="p1"><span class="Apple-converted-space">          </span>value: true</p>
+<p class="p1"><span class="Apple-converted-space">        </span>},</p>
+<p class="p1"><span class="Apple-converted-space">        </span>kitchen: {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>button: document.getElementById("kitchenBreaker"),</p>
+<p class="p1"><span class="Apple-converted-space">          </span>state: document.getElementById("kitchenState"),</p>
+<p class="p1"><span class="Apple-converted-space">          </span>readout: document.getElementById("kitchenReadout"),</p>
+<p class="p1"><span class="Apple-converted-space">          </span>value: true</p>
+<p class="p1"><span class="Apple-converted-space">        </span>},</p>
+<p class="p1"><span class="Apple-converted-space">        </span>living: {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>button: document.getElementById("livingBreaker"),</p>
+<p class="p1"><span class="Apple-converted-space">          </span>state: document.getElementById("livingState"),</p>
+<p class="p1"><span class="Apple-converted-space">          </span>readout: document.getElementById("livingReadout"),</p>
+<p class="p1"><span class="Apple-converted-space">          </span>value: true</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>const appliances = {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>toaster: { card: document.getElementById("toasterCard"), button: document.getElementById("toasterButton"), connected: true },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>microwave: { card: document.getElementById("microwaveCard"), button: document.getElementById("microwaveButton"), connected: true },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>kettle: { card: document.getElementById("kettleCard"), button: document.getElementById("kettleButton"), connected: true }</p>
+<p class="p1"><span class="Apple-converted-space">      </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>let phase = 1;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>let mainState = "trip";</p>
+<p class="p1"><span class="Apple-converted-space">      </span>let kitchenFaultDetected = false;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>let causeFound = false;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>const copy = {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>1: "漏電遮断器が落ちています。まずは、安全のため子ブレーカーをすべてOFFにします。",</p>
+<p class="p1"><span class="Apple-converted-space">        </span>2: "3つの子ブレーカーがすべてOFFになりました。次に漏電遮断器をONにします。",</p>
+<p class="p1"><span class="Apple-converted-space">        </span>3: "漏電遮断器は復帰しました。子ブレーカーを1つずつONにして、落ちる回路を調べましょう。",</p>
+<p class="p1"><span class="Apple-converted-space">        </span>4: "キッチン回路をONにしたところ、漏電遮断器が落ちました。この回路を詳しく確認します。",</p>
+<p class="p1"><span class="Apple-converted-space">        </span>5: "キッチン回路につながる家電を、いったんすべてコンセントから抜いてください。",</p>
+<p class="p1"><span class="Apple-converted-space">        </span>6: "家電をすべて抜きました。漏電遮断器とキッチン回路をONにして確認します。",</p>
+<p class="p1"><span class="Apple-converted-space">        </span>7: "回路は復帰しました。家電を1台ずつ接続して、原因を切り分けましょう。",</p>
+<p class="p1"><span class="Apple-converted-space">        </span>8: "電子レンジを接続した瞬間に漏電遮断器が落ちました。電子レンジが原因候補です。"</p>
+<p class="p1"><span class="Apple-converted-space">      </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>function setStrip(message, type) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>statusMessage.textContent = message;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>statusStrip.classList.remove("success", "danger");</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (type) statusStrip.classList.add(type);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>function updateSteps() {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>for (let i = 1; i &lt;= 8; i++) {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>const el = document.getElementById("step" + i);</p>
+<p class="p1"><span class="Apple-converted-space">          </span>el.classList.toggle("active", i === phase);</p>
+<p class="p1"><span class="Apple-converted-space">          </span>el.classList.toggle("done", i &lt; phase);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>function setMain(state) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>mainState = state;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>mainBreaker.classList.remove("is-on", "is-off", "is-trip");</p>
+<p class="p1"><span class="Apple-converted-space">        </span>mainBreaker.classList.add("is-" + state);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>mainBreaker.setAttribute("aria-pressed", String(state === "on"));</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>const mainReadout = document.getElementById("mainReadout");</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (state === "on") {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>mainReadout.textContent = "ON";</p>
+<p class="p1"><span class="Apple-converted-space">          </span>mainReadout.className = "breaker-readout text-[#1c8c88]";</p>
+<p class="p1"><span class="Apple-converted-space">          </span>boardStatus.textContent = "通電中";</p>
+<p class="p1"><span class="Apple-converted-space">          </span>boardStatus.className = "rounded-full bg-[#e3f2ef] px-3 py-1 text-xs font-black text-[#1c8c88]";</p>
+<p class="p1"><span class="Apple-converted-space">        </span>} else if (state === "off") {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>mainReadout.textContent = "OFF";</p>
+<p class="p1"><span class="Apple-converted-space">          </span>mainReadout.className = "breaker-readout text-[#e65e2e]";</p>
+<p class="p1"><span class="Apple-converted-space">          </span>boardStatus.textContent = "電源OFF";</p>
+<p class="p1"><span class="Apple-converted-space">          </span>boardStatus.className = "rounded-full bg-[#ffebe2] px-3 py-1 text-xs font-black text-[#e65e2e]";</p>
+<p class="p1"><span class="Apple-converted-space">        </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>mainReadout.textContent = "TRIP";</p>
+<p class="p1"><span class="Apple-converted-space">          </span>mainReadout.className = "breaker-readout text-[#a66500]";</p>
+<p class="p1"><span class="Apple-converted-space">          </span>boardStatus.textContent = "漏電を検知";</p>
+<p class="p1"><span class="Apple-converted-space">          </span>boardStatus.className = "rounded-full bg-[#fff4d9] px-3 py-1 text-xs font-black text-[#a66500]";</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>function setBreaker(name, on) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const breaker = breakers[name];</p>
+<p class="p1"><span class="Apple-converted-space">        </span>breaker.value = on;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>breaker.button.classList.remove("is-on", "is-off");</p>
+<p class="p1"><span class="Apple-converted-space">        </span>breaker.button.classList.add(on ? "is-on" : "is-off");</p>
+<p class="p1"><span class="Apple-converted-space">        </span>breaker.state.textContent = on ? "ON" : "OFF";</p>
+<p class="p1"><span class="Apple-converted-space">        </span>breaker.state.className = on</p>
+<p class="p1"><span class="Apple-converted-space">          </span>? "rounded-full bg-[#e3f2ef] px-2 py-1 text-[10px] font-black text-[#1c8c88]"</p>
+<p class="p1"><span class="Apple-converted-space">          </span>: "rounded-full bg-[#ffebe2] px-2 py-1 text-[10px] font-black text-[#e65e2e]";</p>
+<p class="p1"><span class="Apple-converted-space">        </span>breaker.readout.textContent = on ? "ON" : "OFF";</p>
+<p class="p1"><span class="Apple-converted-space">        </span>breaker.readout.className = on</p>
+<p class="p1"><span class="Apple-converted-space">          </span>? "breaker-readout text-center text-[#1c8c88]"</p>
+<p class="p1"><span class="Apple-converted-space">          </span>: "breaker-readout text-center text-[#e65e2e]";</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>function allBreakersOff() {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>return !breakers.lighting.value &amp;&amp; !breakers.kitchen.value &amp;&amp; !breakers.living.value;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>function updateAppliance(applianceName) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const appliance = appliances[applianceName];</p>
+<p class="p1"><span class="Apple-converted-space">        </span>appliance.card.classList.toggle("connected", appliance.connected);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>appliance.card.classList.toggle("unplugged", !appliance.connected);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>appliance.button.textContent = appliance.connected ? "コンセントを抜く" : "接続する";</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>function updateApplianceCounter() {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const count = Object.values(appliances).filter(item =&gt; item.connected).length;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>applianceCounter.textContent = count === 0 ? "すべて取り外し済み" : count + "台接続中";</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>function updateControls() {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const allOff = allBreakersOff();</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>mainBreaker.disabled = !(phase === 2 || phase === 6);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>breakers.lighting.button.disabled = !(phase === 1 || phase === 3);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>breakers.kitchen.button.disabled = !(phase === 1 || phase === 3 || phase === 6);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>breakers.living.button.disabled = !(phase === 1 || phase === 3);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>Object.values(appliances).forEach(item =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>item.button.disabled = !(phase === 4 || phase === 5 || phase === 7) || causeFound;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (phase === 2 &amp;&amp; !allOff) {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>mainBreaker.disabled = true;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>guideInstruction.textContent = copy[phase];</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>function moveTo(nextPhase, message, type) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>phase = nextPhase;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>updateSteps();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>updateControls();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>setStrip(message, type);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>function handleChildBreaker(name) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (phase === 1) {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>setBreaker(name, !breakers[name].value);</p>
+<p class="p1"><span class="Apple-converted-space">          </span>if (allBreakersOff()) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>moveTo(2, "すべての子ブレーカーをOFFにできました。漏電遮断器をONにしてください。", "success");</p>
+<p class="p1"><span class="Apple-converted-space">          </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>setStrip("残りの子ブレーカーもOFFにしてください。");</p>
+<p class="p1"><span class="Apple-converted-space">          </span>}</p>
+<p class="p1"><span class="Apple-converted-space">          </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (phase === 3) {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>if (name === "kitchen") {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>setBreaker("kitchen", true);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>setMain("trip");</p>
+<p class="p1"><span class="Apple-converted-space">            </span>kitchenFaultDetected = true;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>appliancePanel.classList.remove("hidden");</p>
+<p class="p1"><span class="Apple-converted-space">            </span>moveTo(4, "キッチン回路をONにすると漏電遮断器が落ちました。問題の回路はキッチン回路です。", "danger");</p>
+<p class="p1"><span class="Apple-converted-space">          </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>setBreaker(name, !breakers[name].value);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>setStrip("この回路では漏電遮断器は落ちません。次の回路も確認してください。", "success");</p>
+<p class="p1"><span class="Apple-converted-space">          </span>}</p>
+<p class="p1"><span class="Apple-converted-space">          </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (phase === 6 &amp;&amp; name === "kitchen" &amp;&amp; mainState === "on") {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>setBreaker("kitchen", true);</p>
+<p class="p1"><span class="Apple-converted-space">          </span>moveTo(7, "キッチン回路をONにしても漏電遮断器は落ちません。家電を1台ずつ接続してください。", "success");</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>function handleMainBreaker() {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (phase === 2 &amp;&amp; allBreakersOff()) {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>setMain("on");</p>
+<p class="p1"><span class="Apple-converted-space">          </span>moveTo(3, "漏電遮断器が復帰しました。子ブレーカーを1個ずつONにしてください。", "success");</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (phase === 6 &amp;&amp; Object.values(appliances).every(item =&gt; !item.connected)) {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>setMain("on");</p>
+<p class="p1"><span class="Apple-converted-space">          </span>setStrip("漏電遮断器が復帰しました。続けてキッチン回路をONにしてください。", "success");</p>
+<p class="p1"><span class="Apple-converted-space">          </span>updateControls();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>function handleAppliance(name) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const appliance = appliances[name];</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (phase === 4) {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>moveTo(5, "キッチン回路の家電を、いったんすべてコンセントから抜いてください。");</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (phase === 5) {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>appliance.connected = !appliance.connected;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>updateAppliance(name);</p>
+<p class="p1"><span class="Apple-converted-space">          </span>updateApplianceCounter();</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">          </span>if (Object.values(appliances).every(item =&gt; !item.connected)) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>moveTo(6, "すべての家電を抜きました。漏電遮断器をONにして確認してください。", "success");</p>
+<p class="p1"><span class="Apple-converted-space">          </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>setStrip("キッチン回路の家電をすべて抜いてください。");</p>
+<p class="p1"><span class="Apple-converted-space">          </span>}</p>
+<p class="p1"><span class="Apple-converted-space">          </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (phase === 7) {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>if (!appliance.connected) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>appliance.connected = true;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>updateAppliance(name);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>updateApplianceCounter();</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (name === "microwave") {</p>
+<p class="p1"><span class="Apple-converted-space">              </span>setMain("trip");</p>
+<p class="p1"><span class="Apple-converted-space">              </span>causeFound = true;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>appliance.card.classList.add("fault-found");</p>
+<p class="p1"><span class="Apple-converted-space">              </span>moveTo(8, "電子レンジを接続したことで漏電遮断器が落ちました。電子レンジが原因候補です。使用を中止し、点検・修理を依頼してください。", "danger");</p>
+<p class="p1"><span class="Apple-converted-space">            </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">              </span>setStrip("この家電を接続しても遮断器は落ちません。次の家電を接続してください。", "success");</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">          </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>function resetSimulation() {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>phase = 1;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>kitchenFaultDetected = false;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>causeFound = false;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>setMain("trip");</p>
+<p class="p1"><span class="Apple-converted-space">        </span>setBreaker("lighting", true);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>setBreaker("kitchen", true);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>setBreaker("living", true);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>Object.entries(appliances).forEach(([name, item]) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>item.connected = true;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>item.card.classList.remove("fault-found");</p>
+<p class="p1"><span class="Apple-converted-space">          </span>updateAppliance(name);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>appliancePanel.classList.add("hidden");</p>
+<p class="p1"><span class="Apple-converted-space">        </span>updateApplianceCounter();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>updateSteps();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>updateControls();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>setStrip("漏電遮断器が落ちています。まず、すべての子ブレーカーをOFFにしてください。");</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>mainBreaker.addEventListener("click", handleMainBreaker);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>breakers.lighting.button.addEventListener("click", () =&gt; handleChildBreaker("lighting"));</p>
+<p class="p1"><span class="Apple-converted-space">      </span>breakers.kitchen.button.addEventListener("click", () =&gt; handleChildBreaker("kitchen"));</p>
+<p class="p1"><span class="Apple-converted-space">      </span>breakers.living.button.addEventListener("click", () =&gt; handleChildBreaker("living"));</p>
+<p class="p1"><span class="Apple-converted-space">      </span>appliances.toaster.button.addEventListener("click", () =&gt; handleAppliance("toaster"));</p>
+<p class="p1"><span class="Apple-converted-space">      </span>appliances.microwave.button.addEventListener("click", () =&gt; handleAppliance("microwave"));</p>
+<p class="p1"><span class="Apple-converted-space">      </span>appliances.kettle.button.addEventListener("click", () =&gt; handleAppliance("kettle"));</p>
+<p class="p1"><span class="Apple-converted-space">      </span>resetButton.addEventListener("click", resetSimulation);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>resetSimulation();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>});</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/script&gt;</p>
+<p class="p1"><span class="Apple-converted-space"> </span>&lt;/body&gt;</p>
+<p class="p1">&lt;/html&gt;</p>
+</body>
+</html>
